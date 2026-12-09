@@ -1,0 +1,29 @@
+name: multimil_benchmark
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.10
+  - pandas
+  - numpy
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - scanpy
+  - anndata
+  - pyyaml
+  - snakemake-minimal
+  - pulp=2.7.0
+  - libstdcxx-ng
+  - numba
+  - pip
+  - pip:
+    - multimil
+    - pertpy[milo]
+    - pydeseq2
+    - meld
+    - graphtools
+    - phate
+    - matplotlib-venn

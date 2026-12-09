@@ -1,0 +1,2 @@
+k_list	n_pcs	use_rep	score_threshold
+[5, 10, 20, 50, 100]	30	X_scVI	0.5

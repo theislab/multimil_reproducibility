@@ -1,0 +1,24 @@
+TASKS:
+
+  pbmc_covid_3cond:
+    input: /lustre/groups/ml01/workspace/anastasia.litinetskaya/code/multimil_reproducibility/pbmc/data/scvi_latent_3_cond_balanced.h5ad
+    label_key: initial_clustering
+    condition_key: Status_on_day_collection_summary
+    sample_key: patient_id
+    batch_key: Site
+    n_splits: 5
+    methods:
+      multimil: params/pbmc_covid_3cond/multimil.tsv
+      multimil_reg: params/pbmc_covid_3cond/multimil_reg.tsv
+      pb_rf: params/pbmc_covid_3cond/pb_rf.tsv
+      pb_nn: params/pbmc_covid_3cond/pb_nn.tsv
+      pb_mr: params/pbmc_covid_3cond/pb_mr.tsv
+      ct_pb_rf: params/pbmc_covid_3cond/ct_pb_rf.tsv
+      ct_pb_nn: params/pbmc_covid_3cond/ct_pb_nn.tsv
+      ct_pb_mr: params/pbmc_covid_3cond/ct_pb_mr.tsv
+      freq_rf: params/pbmc_covid_3cond/freq_rf.tsv
+      freq_nn: params/pbmc_covid_3cond/freq_nn.tsv
+      freq_mr: params/pbmc_covid_3cond/freq_mr.tsv
+      milo: params/pbmc_covid_3cond/milo.tsv
+      meld: params/pbmc_covid_3cond/meld.tsv
+      daseq: params/pbmc_covid_3cond/daseq.tsv

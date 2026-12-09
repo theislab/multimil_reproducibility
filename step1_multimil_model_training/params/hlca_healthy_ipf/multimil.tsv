@@ -1,0 +1,5 @@
+	lr	categorical_covariate_keys	class_loss_coef	scoring	seed	batch_size	train_max_epochs	train_save_checkpoint_every_n_epochs	subset_umap	umap_colors
+0	1e-2	['sample', 'lung_condition_coarse']	1.0	gated_attn	0	256	200	50	20000	['sample', 'lung_condition_coarse', 'ann_level_3_label_final']
+0	1e-3	['sample', 'lung_condition_coarse']	1.0	gated_attn	0	256	200	50	20000	['sample', 'lung_condition_coarse', 'ann_level_3_label_final']
+0	1e-4	['sample', 'lung_condition_coarse']	1.0	gated_attn	0	256	200	50	20000	['sample', 'lung_condition_coarse', 'ann_level_3_label_final']
+0	1e-5	['sample', 'lung_condition_coarse']	1.0	gated_attn	0	256	200	50	20000	['sample', 'lung_condition_coarse', 'ann_level_3_label_final']

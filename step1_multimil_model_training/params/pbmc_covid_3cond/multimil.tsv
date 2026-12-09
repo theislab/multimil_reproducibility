@@ -1,0 +1,5 @@
+	lr	categorical_covariate_keys	class_loss_coef	scoring	seed	batch_size	train_max_epochs	train_save_checkpoint_every_n_epochs	subset_umap	umap_colors
+0	1e-2	['patient_id', 'Status_on_day_collection_summary']	1.0	gated_attn	0	256	200	50	10000	['Status_on_day_collection_summary', 'initial_clustering']
+0	1e-3	['patient_id', 'Status_on_day_collection_summary']	1.0	gated_attn	0	256	200	50	10000	['Status_on_day_collection_summary', 'initial_clustering']
+0	1e-4	['patient_id', 'Status_on_day_collection_summary']	1.0	gated_attn	0	256	200	50	10000	['Status_on_day_collection_summary', 'initial_clustering']
+0	1e-5	['patient_id', 'Status_on_day_collection_summary']	1.0	gated_attn	0	256	200	50	10000	['Status_on_day_collection_summary', 'initial_clustering']

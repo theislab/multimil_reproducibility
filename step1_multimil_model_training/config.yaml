@@ -1,0 +1,61 @@
+# Configuration for the multiMIL benchmark pipeline
+# Replicates the multimil_reproducibility benchmark and adds Milo, MELD, and DAseq comparisons
+#
+# Data is read-only from Anastasia's workspace — all outputs go into this benchmark directory.
+
+TASKS:
+
+  # HLCA dataset: healthy vs IPF (2 conditions)
+  hlca_healthy_ipf:
+    input: /lustre/groups/ml01/projects/2022_multigrate_anastasia.litinetskaya/multimil_reproducibility/pipeline_mil/data/pp/hlca_healthy_ipf_embed_balanced_final.h5ad
+    label_key: ann_level_3_label_final
+    condition_key: lung_condition_coarse
+    sample_key: sample
+    batch_key: study
+    n_splits: 5
+    methods:
+      multimil: params/hlca_healthy_ipf/multimil.tsv
+      multimil_reg: params/hlca_healthy_ipf/multimil_reg.tsv
+      pb_rf: params/hlca_healthy_ipf/pb_rf.tsv
+      pb_nn: params/hlca_healthy_ipf/pb_nn.tsv
+      pb_mr: params/hlca_healthy_ipf/pb_mr.tsv
+      gex_rf: params/hlca_healthy_ipf/gex_rf.tsv
+      gex_nn: params/hlca_healthy_ipf/gex_nn.tsv
+      gex_mr: params/hlca_healthy_ipf/gex_mr.tsv
+      ct_pb_rf: params/hlca_healthy_ipf/ct_pb_rf.tsv
+      ct_pb_nn: params/hlca_healthy_ipf/ct_pb_nn.tsv
+      ct_pb_mr: params/hlca_healthy_ipf/ct_pb_mr.tsv
+      freq_rf: params/hlca_healthy_ipf/freq_rf.tsv
+      freq_nn: params/hlca_healthy_ipf/freq_nn.tsv
+      freq_mr: params/hlca_healthy_ipf/freq_mr.tsv
+      milo: params/hlca_healthy_ipf/milo.tsv
+      meld: params/hlca_healthy_ipf/meld.tsv
+      daseq: params/hlca_healthy_ipf/daseq.tsv
+
+  # COVID-19 PBMC dataset: Schulte-Schrepping et al. 2020 (Cell)
+  # Three conditions: Healthy / Mild COVID-19 / Severe COVID-19
+  # Input is the scVI latent representation (30 dims) — X == obsm['X_scVI']
+  # Key advantage of multiMIL: handles all 3 conditions natively;
+  # Milo must run 3 separate pairwise tests (Severe-Healthy, Severe-Mild, Mild-Healthy)
+  pbmc_covid_3cond:
+    input: /lustre/groups/ml01/workspace/anastasia.litinetskaya/code/multimil_reproducibility/pbmc/data/scvi_latent_3_cond_balanced.h5ad
+    label_key: initial_clustering
+    condition_key: Status_on_day_collection_summary
+    sample_key: patient_id
+    batch_key: Site
+    n_splits: 5
+    methods:
+      multimil: params/pbmc_covid_3cond/multimil.tsv
+      multimil_reg: params/pbmc_covid_3cond/multimil_reg.tsv
+      pb_rf: params/pbmc_covid_3cond/pb_rf.tsv
+      pb_nn: params/pbmc_covid_3cond/pb_nn.tsv
+      pb_mr: params/pbmc_covid_3cond/pb_mr.tsv
+      ct_pb_rf: params/pbmc_covid_3cond/ct_pb_rf.tsv
+      ct_pb_nn: params/pbmc_covid_3cond/ct_pb_nn.tsv
+      ct_pb_mr: params/pbmc_covid_3cond/ct_pb_mr.tsv
+      freq_rf: params/pbmc_covid_3cond/freq_rf.tsv
+      freq_nn: params/pbmc_covid_3cond/freq_nn.tsv
+      freq_mr: params/pbmc_covid_3cond/freq_mr.tsv
+      milo: params/pbmc_covid_3cond/milo.tsv
+      meld: params/pbmc_covid_3cond/meld.tsv
+      daseq: params/pbmc_covid_3cond/daseq.tsv

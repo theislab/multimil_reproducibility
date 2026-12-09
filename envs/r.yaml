@@ -1,0 +1,21 @@
+name: da_benchmark_r
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - r-base=4.3
+  - r-yaml
+  - r-matrix
+  - bioconductor-singlecellexperiment
+  - bioconductor-scater
+  - bioconductor-scran
+  - bioconductor-scrnaseq     # Human Pancreas dataset
+  - bioconductor-cydar
+  - bioconductor-edger
+  - r-anndata
+  - r-jsonlite
+  - r-prroc
+  - r-proc
+  - pip:
+    - anndata

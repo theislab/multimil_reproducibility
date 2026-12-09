@@ -1,0 +1,2 @@
+knn	n_pcs	use_rep	beta	n_jobs
+30	30	X_pca	67	1

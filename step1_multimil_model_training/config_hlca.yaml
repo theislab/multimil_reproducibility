@@ -1,0 +1,27 @@
+TASKS:
+
+  hlca_healthy_ipf:
+    input: /lustre/groups/ml01/projects/2022_multigrate_anastasia.litinetskaya/multimil_reproducibility/pipeline_mil/data/pp/hlca_healthy_ipf_embed_balanced_final.h5ad
+    label_key: ann_level_3_label_final
+    condition_key: lung_condition_coarse
+    sample_key: sample
+    batch_key: study
+    n_splits: 5
+    methods:
+      multimil: params/hlca_healthy_ipf/multimil.tsv
+      multimil_reg: params/hlca_healthy_ipf/multimil_reg.tsv
+      pb_rf: params/hlca_healthy_ipf/pb_rf.tsv
+      pb_nn: params/hlca_healthy_ipf/pb_nn.tsv
+      pb_mr: params/hlca_healthy_ipf/pb_mr.tsv
+      gex_rf: params/hlca_healthy_ipf/gex_rf.tsv
+      gex_nn: params/hlca_healthy_ipf/gex_nn.tsv
+      gex_mr: params/hlca_healthy_ipf/gex_mr.tsv
+      ct_pb_rf: params/hlca_healthy_ipf/ct_pb_rf.tsv
+      ct_pb_nn: params/hlca_healthy_ipf/ct_pb_nn.tsv
+      ct_pb_mr: params/hlca_healthy_ipf/ct_pb_mr.tsv
+      freq_rf: params/hlca_healthy_ipf/freq_rf.tsv
+      freq_nn: params/hlca_healthy_ipf/freq_nn.tsv
+      freq_mr: params/hlca_healthy_ipf/freq_mr.tsv
+      milo: params/hlca_healthy_ipf/milo.tsv
+      meld: params/hlca_healthy_ipf/meld.tsv
+      daseq: params/hlca_healthy_ipf/daseq.tsv
